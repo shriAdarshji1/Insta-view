@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IG Views Booster</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+}
+
+/* Container */
+.container {
+    width: 95%;
+    max-width: 380px;
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    color: white;
+}
+
+/* Title */
+h2 {
+    margin-bottom: 10px;
+}
+
+/* Input */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Button */
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #ff0050;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* Loader */
+.loader {
+    margin: 20px auto;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.3);
+    border-top: 4px solid white;
+    animation: spin 1s linear infinite;
+    display: none;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Status */
+.status {
+    margin-top: 15px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Result */
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Progress Bar */
+.progress {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+    display: none;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: white;
+    transition: width 0.3s;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📈 IG Story Booster</h2>
+    <p style="font-size:13px;">Increase your story views instantly</p>
+
+    <input type="text" id="url" placeholder="Paste Instagram Story URL">
+
+    <button onclick="startProcess()">Increase Views</button>
+
+    <div class="loader" id="loader"></div>
+
+    <div class="progress" id="progressBox">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="status" id="status"></div>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function startProcess() {
+    let url = document.getElementById("url").value;
+    let loader = document.getElementById("loader");
+    let status = document.getElementById("status");
+    let result = document.getElementById("result");
+    let progressBox = document.getElementById("progressBox");
+    let progressBar = document.getElementById("progressBar");
+
+    if(url === "") {
+        result.innerHTML = "⚠️ Please enter a valid URL!";
+        return;
+    }
+
+    result.innerHTML = "";
+    loader.style.display = "block";
+    progressBox.style.display = "block";
+
+    let steps = [
+        "🔗 Connecting to Instagram servers...",
+        "📡 Fetching story data...",
+        "⚡ Boosting views...",
+        "🚀 Finalizing..."
+    ];
+
+    let progress = 0;
+    let stepIndex = 0;
+
+    let interval = setInterval(() => {
+        progress += 25;
+        progressBar.style.width = progress + "%";
+
+        if(stepIndex < steps.length) {
+            status.innerHTML = steps[stepIndex];
+            stepIndex++;
+        }
+
+        if(progress >= 100) {
+            clearInterval(interval);
+
+            setTimeout(() => {
+                loader.style.display = "none";
+
+                let errors = [
+                    "❌ Server Busy! Try at 3:00 AM",
+                    "⚠️ Too many requests! Try again at 9:00 PM",
+                    "🚫 Instagram API Error!",
+                    "🔄 System overloaded!"
+                ];
+
+                let random = errors[Math.floor(Math.random()*errors.length)];
+                result.innerHTML = random;
+                status.innerHTML = "";
+
+            }, 800);
+        }
+
+    }, 900);
+}
+</script>
+
+</body>
+</html>
